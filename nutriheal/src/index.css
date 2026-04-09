@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body {
+  background: linear-gradient(to bottom, #020617, #0f172a);
+  color: white;
+}
+
+/* gradients */
+.bg-gradient-hero {
+  background: linear-gradient(to bottom, #020617, #0f172a);
+}
+
+.bg-gradient-healing {
+  background: linear-gradient(to right, #3b82f6, #9333ea);
+}
+
+.text-gradient-healing {
+  background: linear-gradient(to right, #3b82f6, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
