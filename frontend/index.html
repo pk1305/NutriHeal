@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriHeal – Hospital at Home</title>
+  <meta name="description"
+    content="NutriHeal – Your AI-powered personal healthcare companion. Symptom checking, diet planning, medicine finder, and emergency support – all at home." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#4A90E2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+
+<body>
+  <!-- App Shell -->
+  <div id="app">
+
+    <!-- ===================== SCREEN 1: WELCOME / ONBOARDING ===================== -->
+    <div class="screen active" id="screen-welcome">
+      <div class="onboarding-bg"></div>
+      <div class="onboarding-container">
+        <div class="onboarding-logo">
+          <div class="logo-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="url(#logoGrad)" />
+              <path d="M16 8v8M12 12h8" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="logoGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#4A90E2" />
+                  <stop offset="1" stop-color="#50C9A3" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-text">NutriHeal</span>
+        </div>
+
+        <div class="onboarding-illustration">
+          <img src="onboarding_illustration.png" alt="Healthcare Illustration" />
+        </div>
+
+        <div class="onboarding-content">
+          <div class="onboarding-badge">🏥 Hospital at Home</div>
+          <h1 class="onboarding-title">Your Health,<br /><span class="gradient-text">Simplified.</span></h1>
+          <p class="onboarding-subtitle">AI-powered symptom checking, personalized diet plans, and emergency support —
+            all in one calming space.</p>
+        </div>
+
+        <div class="onboarding-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <div class="onboarding-actions">
+          <button class="btn-primary" id="btn-get-started" onclick="showRegisterModal()">
+            Get Started — It's Free
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M7 10h6M10 7l3 3-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="btn-ghost" onclick="showLoginModal()">I already have an account</button>
+          <button class="btn-ghost" style="font-size:12px;opacity:0.6" onclick="navigateTo('screen-dashboard')">Continue
+            as Guest (Demo)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SCREEN 2: DASHBOARD ===================== -->
+    <div class="screen" id="screen-dashboard">
+      <div class="app-layout">
+        <!-- Sidebar Nav -->
+        <nav class="sidebar" id="sidebar">
+          <div class="sidebar-logo">
+            <div class="logo-icon small">
+              <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+                <path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z"
+                  fill="url(#logoGrad2)" />
+                <path d="M16 8v8M12 12h8" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                <defs>
+                  <linearGradient id="logoGrad2" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4A90E2" />
+                    <stop offset="1" stop-color="#50C9A3" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span>NutriHeal</span>
+          </div>
+          <ul class="nav-links">
+            <li class="nav-item active" onclick="setActiveNav(this); navigateTo('screen-dashboard')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span>Dashboard</span>
+            </li>
+            <li class="nav-item" onclick="setActiveNav(this); navigateTo('screen-symptoms')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>Symptom Checker</span>
+            </li>
+            <li class="nav-item" onclick="setActiveNav(this); navigateTo('screen-diet')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+              <span>Diet Planner</span>
+            </li>
+            <li class="nav-item" onclick="setActiveNav(this); navigateTo('screen-report')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+              <span>Reports</span>
+            </li>
+            <li class="nav-item" onclick="setActiveNav(this); navigateTo('screen-medicine')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z" />
+              </svg>
+              <span>Medicine Finder</span>
+            </li>
+            <li class="nav-item emergency-nav" onclick="setActiveNav(this); navigateTo('screen-emergency')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span>Emergency</span>
+            </li>
+          </ul>
+          <div class="sidebar-bottom">
+            <div class="nav-item" onclick="setActiveNav(this); navigateTo('screen-profile')">
+              <img src="avatar_pooja.png" alt="Profile" class="nav-avatar" />
+              <span>Pooja</span>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+          <div class="topbar">
+            <button class="menu-toggle" onclick="toggleSidebar()" id="menu-toggle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div class="topbar-greeting">
+              <div class="greeting-text">
+                <span class="time-greeting" id="time-greeting">Good Morning</span>
+                <h2 class="user-name">Pooja 👋</h2>
+              </div>
+            </div>
+            <div class="topbar-actions">
+              <span id="backend-status" class="backend-status status-offline" title="Backend connection status">🟡
+                Offline</span>
+              <button class="icon-btn" title="Notifications" id="notif-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="notif-dot"></span>
+              </button>
+              <img src="avatar_pooja.png" alt="Pooja" class="topbar-avatar" onclick="navigateTo('screen-profile')" />
+            </div>
+          </div>
+
+          <div class="dashboard-content">
+            <!-- Health Summary Widget -->
+            <div class="health-summary-card">
+              <div class="health-summary-header">
+                <div>
+                  <h3>Health Overview</h3>
+                  <p class="subtle-text">Wednesday, April 9, 2026</p>
+                </div>
+                <span class="health-score-badge">Score: 82/100</span>
+              </div>
+              <div class="health-metrics">
+                <div class="metric-item">
+                  <div class="metric-icon bmi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 8v4l3 3" />
+                    </svg>
+                  </div>
+                  <div class="metric-info">
+                    <span class="metric-label">BMI</span>
+                    <span class="metric-value">22.4</span>
+                    <span class="metric-status normal">Normal</span>
+                  </div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                  <div class="metric-icon steps">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round">
+                      <path d="M13 4a1 1 0 1 0 2 0 1 1 0 0 0-2 0M7 20l2-6 3 3 2-6 3 5" />
+                    </svg>
+                  </div>
+                  <div class="metric-info">
+                    <span class="metric-label">Steps</span>
+                    <span class="metric-value">6,240</span>
+                    <span class="metric-status warning">Low</span>
+                  </div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                  <div class="metric-icon water">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round">
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                  </div>
+                  <div class="metric-info">
+                    <span class="metric-label">Water</span>
+                    <span class="metric-value">1.4 L</span>
+                    <span class="metric-status warning">Low</span>
+                  </div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                  <div class="metric-icon heart">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </div>
+                  <div class="metric-info">
+                    <span class="metric-label">Heart Rate</span>
+                    <span class="metric-value">72 bpm</span>
+                    <span class="metric-status normal">Normal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="progress-bar-row">
+                <span class="progress-label">Daily Goal Progress</span>
+                <span class="progress-percent">65%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:65%"></div>
+              </div>
+            </div>
+
+            <!-- Quick Action Cards -->
+            <h3 class="section-title">Quick Actions</h3>
+            <div class="quick-cards">
+              <div class="quick-card card-blue" onclick="navigateTo('screen-symptoms')" tabindex="0" role="button"
+                aria-label="Check Symptoms">
+                <div class="card-icon-wrap">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
+                <h4>Check Symptoms</h4>
+                <p>AI-powered diagnosis guidance</p>
+                <span class="card-arrow">→</span>
+              </div>
+
+              <div class="quick-card card-green" onclick="navigateTo('screen-food-scanner')" tabindex="0" role="button"
+                aria-label="Scan Food">
+                <div class="card-icon-wrap">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M3 9h2M3 15h2M19 9h2M19 15h2M9 3v2M15 3v2M9 19v2M15 19v2" />
+                  </svg>
+                </div>
+                <h4>Scan Food</h4>
+                <p>Instant nutritional breakdown</p>
+                <span class="card-arrow">→</span>
+              </div>
+
+              <div class="quick-card card-mint" onclick="navigateTo('screen-diet')" tabindex="0" role="button"
+                aria-label="View Diet Plan">
+                <div class="card-icon-wrap">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3h18v18H3zM3 9h18M9 21V9" />
+                  </svg>
+                </div>
+                <h4>View Diet Plan</h4>
+                <p>Today's personalized meals</p>
+                <span class="card-arrow">→</span>
+              </div>
+
+              <div class="quick-card card-lavender" onclick="navigateTo('screen-report')" tabindex="0" role="button"
+                aria-label="Upload Report">
+                <div class="card-icon-wrap">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <h4>Upload Report</h4>
+                <p>AI analysis of lab results</p>
+                <span class="card-arrow">→</span>
+              </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <h3 class="section-title">Recent Activity</h3>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-dot dot-blue"></div>
+                <div class="activity-info">
+                  <span class="activity-title">Blood Test Report Analyzed</span>
+                  <span class="activity-time">2 hours ago</span>
+                </div>
+                <span class="activity-badge badge-alert">High Sugar</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot dot-green"></div>
+                <div class="activity-info">
+                  <span class="activity-title">Diet Plan Updated</span>
+                  <span class="activity-time">Yesterday</span>
+                </div>
+                <span class="activity-badge badge-ok">On Track</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot dot-mint"></div>
+                <div class="activity-info">
+                  <span class="activity-title">Symptom Check Completed</span>
+                  <span class="activity-time">2 days ago</span>
+                </div>
+                <span class="activity-badge badge-info">Low Severity</span>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===================== SCREEN 3: SYMPTOM CHECKER ===================== -->
+    <div class="screen" id="screen-symptoms">
+      <div class="app-layout">
+        <nav class="sidebar" id="sidebar-symptoms">
+          <!-- Same nav, reuse via JS -->
+        </nav>
+        <main class="main-content">
+          <div class="page-header">
+            <button class="back-btn" onclick="navigateTo('screen-dashboard')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path d="M19 12H5M12 5l-7 7 7 7" />
+              </svg>
+            </button>
+            <div>
+              <h2 class="page-title">Symptom Checker</h2>
+              <p class="page-subtitle">AI-assisted, step-by-step guidance</p>
+            </div>
+            <div class="ai-badge">🤖 AI Powered</div>
+          </div>
+
+          <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-bubble ai-bubble">
+                <div class="ai-avatar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                      d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+                  </svg>
+                </div>
+                <div class="bubble-content">
+                  <p>Hello Pooja! 👋 I'm your AI health assistant. I'll help you understand your symptoms. Let's start —
+                    <strong>what's bothering you today?</strong>
+                  </p>
+                  <span class="bubble-time">Just now</span>
+                </div>
+              </div>
+
+              <div class="symptom-chips" id="symptom-chips">
+                <button class="chip" onclick="selectSymptom(this, 'Headache')">🤕 Headache</button>
+                <button class="chip" onclick="selectSymptom(this, 'Fever')">🌡️ Fever</button>
+                <button class="chip" onclick="selectSymptom(this, 'Cough')">😷 Cough</button>
+                <button class="chip" onclick="selectSymptom(this, 'Fatigue')">😴 Fatigue</button>
+                <button class="chip" onclick="selectSymptom(this, 'Stomach Pain')">🫠 Stomach Pain</button>
+                <button class="chip" onclick="selectSymptom(this, 'Nausea')">🤢 Nausea</button>
+                <button class="chip" onclick="selectSymptom(this, 'Body Ache')">💪 Body Ache</button>
+                <button class="chip" onclick="selectSymptom(this, 'Sore Throat')">🗣️ Sore Throat</button>
+              </div>
+            </div>
+
+            <div class="chat-input-bar">
+              <div class="chat-input-wrap">
+                <input type="text" id="symptom-input" class="chat-input" placeholder="Describe your symptoms…"
+                  onkeydown="if(event.key==='Enter') sendSymptomMessage()" />
+                <button class="chat-mic-btn" title="Voice input">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="23" />
+                    <line x1="8" y1="23" x2="16" y2="23" />
+                  </svg>
+                </button>
+                <button class="chat-send-btn" id="send-btn" onclick="sendSymptomMessage()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </div>
+              <p class="disclaimer-text">⚠️ This is not a medical diagnosis. Always consult a doctor.</p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===================== SCREEN: FOOD SCANNER ===================== -->
+
+    <div class="screen" id="screen-food-scanner">
+
+      <div class="app-layout">
+
+        <nav class="sidebar" id="sidebar-food"></nav>
+
+        <main class="main-content">
+
+          <div class="page-header">
+
+            <button class="back-btn" onclick="navigateTo('screen-dashboard')">
+
+              ←
+
+            </button>
+
+            <div>
+
+              <h2 class="page-title">Food Scanner</h2>
+
+              <p class="page-subtitle">
+                Upload food image for AI analysis
+              </p>
+
+            </div>
+
+          </div>
+
+          <div style="padding:20px">
+            <div class="scanner-container"
+              style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+              <video id="cameraPreview" width="400" autoplay
+                style="border-radius: 8px; border: 2px solid #ccc; display: none;"></video>
+              <canvas id="cameraCanvas" style="display:none;"></canvas>
+
+              <div style="display: flex; gap: 10px;">
+                <button class="btn-primary" id="btn-start-camera" onclick="startCamera()">
+                  Open Camera Scanner
+                </button>
+                <button class="btn-primary" id="btn-capture" onclick="captureAndScan()" style="display: none;">
+                  📸 Capture & Scan
+                </button>
+              </div>
+
+              <!-- Result Overlay -->
+              <div id="scan-result"
+                style="display: none; padding: 20px; background: #f0fdf6; border-radius: 8px; width: 100%; max-width: 400px;">
+                <h4 style="margin-top: 0;">Scan Results</h4>
+                <p style="font-size: 1.1em;">Detected Food: <strong id="scan-food-name"
+                    style="color: var(--primary);">...</strong></p>
+                <div
+                  style="margin-top: 15px; padding: 15px; background: #fff; border-radius: 6px; border-left: 4px solid var(--primary);">
+                  <strong style="color: #333;">💡 Health Advice:</strong>
+                  <p id="scan-advice" style="margin: 10px 0 0 0; color: #555;"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 4: DIET PLANNER ===================== -->
+  <div class="screen" id="screen-diet">
+    <div class="app-layout">
+      <nav class="sidebar" id="sidebar-diet"></nav>
+      <main class="main-content">
+        <div class="page-header">
+          <button class="back-btn" onclick="navigateTo('screen-dashboard')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M19 12H5M12 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <div>
+            <h2 class="page-title">Diet Planner</h2>
+            <p class="page-subtitle">Wednesday, April 9, 2026</p>
+          </div>
+          <div class="calorie-badge">🔥 1,840 / 2,200 kcal</div>
+        </div>
+
+        <div class="diet-content">
+          <div style="margin-bottom: 20px; padding: 15px; background: #fff; border-radius: 8px; border: 1px solid #eee;">
+            <p style="margin-top:0; font-weight: 500; font-size: 1.1rem;">Customize by Disease</p>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <select id="diet-disease-input" class="form-input" style="flex: 1; min-width: 0; margin: 0; padding: 10px 14px; height: 48px; font-size: 15px;">
+                <option value="">Healthy (No Disease)</option>
+                <option value="diabetes">Diabetes</option>
+                <option value="blood pressure">Blood Pressure / Hypertension</option>
+                <option value="heart">Heart Disease / Cardiac</option>
+                <option value="weight loss">Obesity / Weight Loss</option>
+              </select>
+              <button onclick="generateDiet()" style="flex-shrink: 0; white-space: nowrap; width: auto; display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #4a90e2, #6b9fe8); color: white; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 10px; border: none; cursor: pointer; box-shadow: 0 4px 18px rgba(74,144,226,0.35);">✨ Generate Plan</button>
+            </div>
+            <p id="diet-generation-status" style="margin: 10px 0 0 0; font-size: 0.9rem; color: #666;"></p>
+          </div>
+
+          <div class="diet-tabs">
+            <button class="diet-tab active" onclick="setDietTab(this, 'today')">Today</button>
+            <button class="diet-tab" onclick="setDietTab(this, 'weekly')">Weekly Plan</button>
+            <button class="diet-tab" onclick="setDietTab(this, 'custom')">Custom</button>
+          </div>
+
+          <div id="diet-today">
+            <div class="meal-timeline">
+
+              <div id="diet-meals-container">
+                <!-- Javascript will render dynamic meal cards here based on backend JSON -->
+              </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 5: REPORT UPLOAD ===================== -->
+  <div class="screen" id="screen-report">
+    <div class="app-layout">
+      <nav class="sidebar" id="sidebar-report"></nav>
+      <main class="main-content">
+        <div class="page-header">
+          <button class="back-btn" onclick="navigateTo('screen-dashboard')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M19 12H5M12 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <div>
+            <h2 class="page-title">Upload Report</h2>
+            <p class="page-subtitle">AI-powered lab result analysis</p>
+          </div>
+        </div>
+
+        <div class="report-content">
+          <div class="upload-zone" id="upload-zone" ondragover="handleDragOver(event)" ondrop="handleDrop(event)"
+            ondragleave="handleDragLeave(event)" onclick="triggerFileInput()">
+            <div class="upload-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h3 class="upload-title">Drop your report here</h3>
+            <p class="upload-sub">Supports PDF, JPG, PNG — Max 10MB</p>
+            <button class="btn-outline" onclick="event.stopPropagation(); triggerFileInput()">Browse Files</button>
+            <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none"
+              onchange="handleFileSelect(event)" />
+          </div>
+
+          <div class="report-results-section">
+            <h3 class="section-title">Analysis Results</h3>
+            <p class="subtle-text">Last analyzed: April 7, 2026 — Blood Panel</p>
+
+            <div class="result-cards">
+              <div class="result-card alert-card">
+                <div class="result-icon alert-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                </div>
+                <div class="result-info">
+                  <h4>High Blood Sugar</h4>
+                  <p>Fasting Glucose: <strong>126 mg/dL</strong> (Normal: &lt;100)</p>
+                </div>
+                <span class="result-tag tag-high">High</span>
+              </div>
+
+              <div class="result-card warning-card">
+                <div class="result-icon warning-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <path
+                      d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </div>
+                <div class="result-info">
+                  <h4>Low Vitamin D</h4>
+                  <p>25-OH Vitamin D: <strong>18 ng/mL</strong> (Normal: 30–100)</p>
+                </div>
+                <span class="result-tag tag-low">Low</span>
+              </div>
+
+              <div class="result-card normal-card">
+                <div class="result-icon normal-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+                <div class="result-info">
+                  <h4>Cholesterol</h4>
+                  <p>Total Cholesterol: <strong>185 mg/dL</strong> (Normal: &lt;200)</p>
+                </div>
+                <span class="result-tag tag-normal">Normal</span>
+              </div>
+
+              <div class="result-card normal-card">
+                <div class="result-icon normal-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+                <div class="result-info">
+                  <h4>Hemoglobin</h4>
+                  <p>Hb: <strong>12.8 g/dL</strong> (Normal: 12–16 for women)</p>
+                </div>
+                <span class="result-tag tag-normal">Normal</span>
+              </div>
+            </div>
+
+            <button class="btn-primary full-width" style="margin-top:24px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download Full Report
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 6: EMERGENCY ===================== -->
+  <div class="screen" id="screen-emergency">
+    <div class="emergency-layout">
+      <div class="emergency-header">
+        <button class="back-btn-white" onclick="navigateTo('screen-dashboard')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M19 12H5M12 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <h2>Emergency</h2>
+        <span></span>
+      </div>
+
+      <div class="emergency-content">
+        <p class="emergency-prompt">Are you or someone near you in immediate danger?</p>
+
+        <div class="emergency-btn-wrap">
+          <button class="emergency-sos-btn" id="sos-btn" onclick="triggerSOS()">
+            <div class="sos-pulse"></div>
+            <div class="sos-pulse sos-pulse-2"></div>
+            <span class="sos-text">SOS</span>
+            <span class="sos-sub">Hold to call</span>
+          </button>
+        </div>
+
+        <p class="emergency-note">Tap and hold for 3 seconds to alert emergency contacts</p>
+
+        <div class="emergency-info-grid">
+          <div class="emergency-info-card">
+            <div class="emergency-info-icon">📍</div>
+            <div>
+              <h4>Your Location</h4>
+              <p>Sector 62, Noida, UP</p>
+              <small>Shared automatically</small>
+            </div>
+          </div>
+          <div class="emergency-info-card">
+            <div class="emergency-info-icon">📞</div>
+            <div>
+              <h4>Emergency Contact</h4>
+              <p>Mom · +91 6206447092</p>
+              <small>Primary contact</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-call-btns">
+          <button class="quick-call-btn" onclick="quickCall('ambulance')">
+            <span>🚑</span> Ambulance (108)
+          </button>
+          <button class="quick-call-btn" onclick="quickCall('police')">
+            <span>🚔</span> Police (100)
+          </button>
+          <button class="quick-call-btn" onclick="quickCall('doctor')">
+            <span>👨‍⚕️</span> My Doctor
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 7: MEDICINE FINDER ===================== -->
+  <div class="screen" id="screen-medicine">
+    <div class="app-layout">
+      <nav class="sidebar" id="sidebar-medicine"></nav>
+      <main class="main-content">
+        <div class="page-header">
+          <button class="back-btn" onclick="navigateTo('screen-dashboard')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M19 12H5M12 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <div>
+            <h2 class="page-title">Medicine Finder</h2>
+            <p class="page-subtitle">Compare prices, find availability</p>
+          </div>
+        </div>
+
+        <div class="medicine-content">
+          <div class="medicine-search-wrap">
+            <div class="medicine-search-bar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="medicine-search" class="medicine-search-input"
+                placeholder="Search medicine, supplement…" oninput="filterMedicines(this.value)" />
+              <button class="search-filter-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round">
+                  <line x1="4" y1="6" x2="20" y2="6" />
+                  <line x1="8" y1="12" x2="16" y2="12" />
+                  <line x1="11" y1="18" x2="13" y2="18" />
+                </svg>
+              </button>
+            </div>
+            <div class="medicine-category-chips">
+              <button class="m-chip active" onclick="setMedCategory(this, 'all')">All</button>
+              <button class="m-chip" onclick="setMedCategory(this, 'diabetes')">Diabetes</button>
+              <button class="m-chip" onclick="setMedCategory(this, 'vitamins')">Vitamins</button>
+              <button class="m-chip" onclick="setMedCategory(this, 'cardiac')">Cardiac</button>
+              <button class="m-chip" onclick="setMedCategory(this, 'pain')">Pain Relief</button>
+            </div>
+          </div>
+
+          <div class="medicine-list" id="medicine-list">
+            <div class="medicine-card" data-name="Metformin 500mg" data-category="diabetes">
+              <div class="medicine-info">
+                <div class="medicine-icon">💊</div>
+                <div>
+                  <h4 class="medicine-name">Metformin 500mg</h4>
+                  <p class="medicine-desc">Anti-diabetic · Strip of 10</p>
+                  <div class="medicine-tags">
+                    <span class="med-tag">Prescription</span>
+                    <span class="med-tag available">In Stock</span>
+                  </div>
+                </div>
+              </div>
+              <div class="medicine-prices">
+                <div class="price-compare">
+                  <div class="price-row"><span class="store-name">MedPlus</span><span class="price">₹42</span></div>
+                  <div class="price-row best"><span class="store-name">1mg</span><span class="price best-price">₹35
+                      🏷️</span></div>
+                  <div class="price-row"><span class="store-name">PharmEasy</span><span class="price">₹39</span></div>
+                </div>
+                <button class="btn-buy">Order</button>
+              </div>
+            </div>
+
+            <div class="medicine-card" data-name="Vitamin D3 60K" data-category="vitamins">
+              <div class="medicine-info">
+                <div class="medicine-icon">🌤️</div>
+                <div>
+                  <h4 class="medicine-name">Vitamin D3 60K IU</h4>
+                  <p class="medicine-desc">Supplement · Sachet × 4</p>
+                  <div class="medicine-tags">
+                    <span class="med-tag">OTC</span>
+                    <span class="med-tag available">In Stock</span>
+                  </div>
+                </div>
+              </div>
+              <div class="medicine-prices">
+                <div class="price-compare">
+                  <div class="price-row"><span class="store-name">MedPlus</span><span class="price">₹180</span></div>
+                  <div class="price-row best"><span class="store-name">1mg</span><span class="price best-price">₹148
+                      🏷️</span></div>
+                  <div class="price-row"><span class="store-name">PharmEasy</span><span class="price">₹162</span>
+                  </div>
+                </div>
+                <button class="btn-buy">Order</button>
+              </div>
+            </div>
+
+            <div class="medicine-card" data-name="Paracetamol 650mg" data-category="pain">
+              <div class="medicine-info">
+                <div class="medicine-icon">🔴</div>
+                <div>
+                  <h4 class="medicine-name">Paracetamol 650mg</h4>
+                  <p class="medicine-desc">Pain relief · Strip of 10</p>
+                  <div class="medicine-tags">
+                    <span class="med-tag">OTC</span>
+                    <span class="med-tag available">In Stock</span>
+                  </div>
+                </div>
+              </div>
+              <div class="medicine-prices">
+                <div class="price-compare">
+                  <div class="price-row best"><span class="store-name">MedPlus</span><span class="price best-price">₹22
+                      🏷️</span></div>
+                  <div class="price-row"><span class="store-name">1mg</span><span class="price">₹26</span></div>
+                  <div class="price-row"><span class="store-name">PharmEasy</span><span class="price">₹24</span></div>
+                </div>
+                <button class="btn-buy">Order</button>
+              </div>
+            </div>
+
+            <div class="medicine-card" data-name="Atorvastatin 10mg" data-category="cardiac">
+              <div class="medicine-info">
+                <div class="medicine-icon">❤️</div>
+                <div>
+                  <h4 class="medicine-name">Atorvastatin 10mg</h4>
+                  <p class="medicine-desc">Cardiac · Strip of 10</p>
+                  <div class="medicine-tags">
+                    <span class="med-tag">Prescription</span>
+                    <span class="med-tag low-stock">Low Stock</span>
+                  </div>
+                </div>
+              </div>
+              <div class="medicine-prices">
+                <div class="price-compare">
+                  <div class="price-row"><span class="store-name">MedPlus</span><span class="price">₹68</span></div>
+                  <div class="price-row best"><span class="store-name">1mg</span><span class="price best-price">₹52
+                      🏷️</span></div>
+                  <div class="price-row"><span class="store-name">PharmEasy</span><span class="price">₹61</span></div>
+                </div>
+                <button class="btn-buy">Order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 8: PROFILE ===================== -->
+  <div class="screen" id="screen-profile">
+    <div class="app-layout">
+      <nav class="sidebar" id="sidebar-profile"></nav>
+      <main class="main-content">
+        <div class="page-header">
+          <button class="back-btn" onclick="navigateTo('screen-dashboard')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M19 12H5M12 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <div>
+            <h2 class="page-title">My Profile</h2>
+            <p class="page-subtitle">Health stats &amp; settings</p>
+          </div>
+          <button class="btn-outline small">Edit Profile</button>
+        </div>
+
+        <div class="profile-content">
+          <div class="profile-hero-card">
+            <div class="profile-avatar-wrap">
+              <img src="avatar_pooja.png" alt="Pooja" class="profile-avatar-img" />
+              <div class="profile-avatar-badge">A+</div>
+            </div>
+            <div class="profile-hero-info">
+              <h3 class="profile-name">Pooja Sharma</h3>
+              <p class="profile-handle">@pooja.sharma · Noida, India</p>
+              <div class="profile-tags">
+                <span class="profile-tag">28 years</span>
+                <span class="profile-tag">Female</span>
+                <span class="profile-tag">Non-diabetic</span>
+              </div>
+            </div>
+            <div class="profile-score-circle">
+              <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#E8F0FE" stroke-width="8" />
+                <circle cx="40" cy="40" r="34" fill="none" stroke="url(#scoreGrad)" stroke-width="8"
+                  stroke-dasharray="213.6" stroke-dashoffset="74.8" stroke-linecap="round"
+                  transform="rotate(-90 40 40)" />
+                <defs>
+                  <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#4A90E2" />
+                    <stop offset="1" stop-color="#50C9A3" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="score-label">
+                <span class="score-num">82</span>
+                <span class="score-text">Score</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-stats-grid">
+            <div class="profile-stat-card">
+              <span class="stat-emoji">⚖️</span>
+              <span class="stat-num">55 kg</span>
+              <span class="stat-label">Weight</span>
+            </div>
+            <div class="profile-stat-card">
+              <span class="stat-emoji">📏</span>
+              <span class="stat-num">157 cm</span>
+              <span class="stat-label">Height</span>
+            </div>
+            <div class="profile-stat-card">
+              <span class="stat-emoji">🩸</span>
+              <span class="stat-num">A+</span>
+              <span class="stat-label">Blood Group</span>
+            </div>
+            <div class="profile-stat-card">
+              <span class="stat-emoji">🏃‍♀️</span>
+              <span class="stat-num">22.4</span>
+              <span class="stat-label">BMI</span>
+            </div>
+          </div>
+
+          <div class="profile-sections">
+            <div class="profile-section-card">
+              <h4 class="profile-section-title">Health Conditions</h4>
+              <div class="condition-tags">
+                <span class="condition-tag">No chronic conditions</span>
+                <span class="condition-tag alert-tag">Pre-diabetic risk</span>
+                <span class="condition-tag">Vitamin D deficiency</span>
+              </div>
+            </div>
+
+            <div class="profile-section-card">
+              <h4 class="profile-section-title">Settings</h4>
+              <div class="settings-list">
+                <div class="settings-item">
+                  <div class="settings-icon">🔔</div>
+                  <span>Meal Reminders</span>
+                  <label class="toggle">
+                    <input type="checkbox" checked id="toggle-reminders" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="settings-item">
+                  <div class="settings-icon">🌙</div>
+                  <span>Dark Mode</span>
+                  <label class="toggle">
+                    <input type="checkbox" id="toggle-dark" onchange="toggleDarkMode(this)" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="settings-item">
+                  <div class="settings-icon">📍</div>
+                  <span>Share Location (Emergency)</span>
+                  <label class="toggle">
+                    <input type="checkbox" checked id="toggle-location" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="settings-item">
+                  <div class="settings-icon">🔒</div>
+                  <span>Privacy &amp; Data</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </div>
+                <div class="settings-item">
+                  <div class="settings-icon">📞</div>
+                  <span>Emergency Contacts</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </div>
+                <div class="settings-item danger-item">
+                  <div class="settings-icon">🚪</div>
+                  <span>Sign Out</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  </div><!-- /app -->
+
+  <!-- ── Auth Modal ── -->
+  <div class="modal-overlay" id="auth-modal" style="display:none" onclick="closeAuthModal(event)">
+    <div class="modal-card" id="auth-modal-card">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+
+      <!-- Login Form -->
+      <div id="form-login">
+        <div class="modal-header">
+          <div class="modal-logo">🏥</div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to your NutriHeal account</p>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="pooja@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="Enter password" />
+        </div>
+        <div class="form-group">
+          <label>Disease/Condition (Optional)</label>
+          <select id="login-disease" class="form-input">
+            <option value="">None</option>
+            <option value="diabetes">Diabetes</option>
+            <option value="hypertension">Hypertension</option>
+            <option value="cardiac">Cardiac Issue</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:8px" onclick="handleLogin()">Sign In</button>
+        <p class="modal-switch">Don't have an account? <a onclick="switchToRegister()">Create one →</a></p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="form-register" style="display:none">
+        <div class="modal-header">
+          <div class="modal-logo">✨</div>
+          <h2>Create Account</h2>
+          <p>Join NutriHeal — it's completely free</p>
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Pooja Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="pooja@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="Min 8 characters" />
+        </div>
+        <div class="form-group">
+          <label>Phone (optional)</label>
+          <input type="tel" id="reg-phone" class="form-input" placeholder="+91 98765 43210" />
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:8px" onclick="handleRegister()">Create Account</button>
+        <p class="modal-switch">Already have an account? <a onclick="switchToLogin()">Sign in →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+
+  <input type="file" id="imageUpload" />
+
+  <select id="diseaseSelect">
+    <option value="diabetes">Diabetes</option>
+    <option value="bp">Blood Pressure</option>
+  </select>
+
+  <button id="scanBtn">Scan Food</button>
+</body>
+
+</html>
