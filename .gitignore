@@ -1,0 +1,40 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+build/
+dist/
+*.egg-info/
+
+# ── Environment & Secrets ──
+.env
+.env.backup
+.env.local
+
+# ── IDEs ──
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── NutriHeal Local Data ──
+backend/uploads/
+backend/dataset/
+backend/__pycache__/
+frontend/node_modules/
+
+# ── Large Binary Files ──
+*.h5
+*.h10
+*.pkl
+*.model
+*.npy
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
